@@ -24,7 +24,7 @@ FONTS = [os.path.join(HERE, "fonts", "Poppins-Bold.ttf"),
          "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
          "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
          "/System/Library/Fonts/Supplemental/Arial Bold.ttf", "C:/Windows/Fonts/arialbd.ttf"]
-INDOOR = ("ruangan", "lab", "rumahsakit")
+INDOOR = ("ruangan", "lab", "rumahsakit", "dapur")
 _fc = {}
 
 
@@ -67,6 +67,7 @@ SETS = {  # langit atas, langit horizon, siluet, tanah dekat, tanah jauh
     "malam":      ("#141237", "#4a3c8c", "#2e2a66", "#3b3570", "#55498a"),
     "lab":        ("#3e5c6e", "#e9b98a", "#5b6f7a", "#6e4c3a", "#9c7052"),
     "rumahsakit": ("#8fb3ad", "#f6e4c6", "#b9cbc4", "#9fb1ae", "#d3dfdb"),
+    "dapur":      ("#e9c9a0", "#f7e2c2", "#d9b48c", "#b07f5c", "#d4a47c"),
 }
 _bgc = {}
 
@@ -154,6 +155,20 @@ def build_set(name):
         cx = 560
         d.rounded_rectangle([cx - 90, 300, cx + 90, 480], 20, fill=(255, 255, 255), outline=INK, width=8)
         d.rectangle([cx - 22, 330, cx + 22, 450], fill=(220, 60, 60)); d.rectangle([cx - 60, 368, cx + 60, 412], fill=(220, 60, 60))
+    elif name == "dapur":
+        for y in range(HORIZON):
+            d.line([(0, y), (FW, y)], fill=mix((238, 214, 178), (250, 230, 200), y / HORIZON))
+        for y in range(700, HORIZON, 55):  # ubin backsplash
+            d.line([(0, y), (FW, y)], fill=(214, 190, 160), width=3)
+        for x in range(0, FW, 55):
+            d.line([(x, 700), (x, HORIZON)], fill=(214, 190, 160), width=3)
+        for cx0 in range(20, FW, 250):  # lemari atas
+            d.rounded_rectangle([cx0, 230, cx0 + 230, 560], 14, fill=(122, 160, 168), outline=INK, width=9)
+            d.rounded_rectangle([cx0 + 100, 470, cx0 + 130, 485], 6, fill=(240, 220, 160), outline=INK, width=4)
+        d.rectangle([0, 600, FW, 618], fill=(150, 110, 80))
+        for i, bx in enumerate(range(80, FW, 190)):
+            c = [(214, 90, 80), (240, 190, 80), (110, 170, 150)][i % 3]
+            d.ellipse([bx - 40, 625, bx + 40, 690], fill=c, outline=INK, width=6)
     far = far.filter(ImageFilter.GaussianBlur(2.2))  # depth-of-field: latar jauh sedikit buram
 
     near = Image.new("RGBA", (NW, H), (0, 0, 0, 0))
@@ -233,6 +248,13 @@ def build_set(name):
             for lx in (bx + 10, bx + 240):
                 n.line([(lx, HORIZON - 60), (lx, HORIZON + 10)], fill=INK + (255,), width=8)
             n.rectangle([bx - 6, HORIZON - 190, bx + 6, HORIZON + 10], fill=(150, 160, 175, 255), outline=INK + (255,), width=4)
+
+    elif name == "dapur":  # konter dapur
+        n.rectangle([0, HORIZON - 150, NW, HORIZON + 10], fill=(122, 160, 168, 255), outline=INK + (255,), width=8)
+        n.rectangle([0, HORIZON - 178, NW, HORIZON - 150], fill=(240, 236, 228, 255), outline=INK + (255,), width=8)
+        for cx0 in range(0, NW, 220):
+            n.line([(cx0, HORIZON - 150), (cx0, HORIZON + 10)], fill=INK + (255,), width=6)
+            n.rounded_rectangle([cx0 + 95, HORIZON - 120, cx0 + 125, HORIZON - 105], 6, fill=(240, 220, 160, 255), outline=INK + (255,), width=4)
 
     # lapisan depan (foreground) yang bergerak lebih cepat dari kamera -> kedalaman 3D
     fg = Image.new("RGBA", (GW, H), (0, 0, 0, 0))
@@ -505,7 +527,7 @@ def draw_prop(d, p, x, y, t, st):
     if a == "goyang": x += math.sin(t * 6) * 10 * s
     if a == "melayang": y -= 30 * s + math.sin(t * 3) * 20 * s
     if a == "jatuh": y -= (1 - ease(clamp((t - p.get("mulai", 0.3)) / 0.6))) * 900
-    if a == "muncul": s *= back(clamp((t - p.get("mulai", 0.2)) / 0.45))
+    if a == "muncul": s *= back(clamp((t - (p["mulai_rel"] * dur if "mulai_rel" in p else p.get("mulai", 0.2))) / 0.45))
     if a == "geser": x += (1 - ease(phase(t, dur, p.get("mulai", 0), 0.5))) * p.get("dari_x", -0.4) * W
     if s <= 0.01: return
     o = dict(outline=INK, width=max(int(8 * s), 3))
@@ -597,6 +619,152 @@ def draw_prop(d, p, x, y, t, st):
         d.line([(cx + 130 * s, cy), (cx + 220 * s, cy)], fill=INK, width=int(6 * s))
         d.rectangle([cx - 200 * s, cy - 8 * s, cx - 140 * s, cy + 8 * s], fill=(200, 205, 220), **o)
         d.rectangle([cx - 215 * s, cy - 40 * s, cx - 200 * s, cy + 40 * s], fill=(200, 205, 220), **o)
+    elif k == "cokelat":
+        melt = p.get("leleh", 0)
+        if a == "leleh": melt = ease(phase(t, dur, p.get("mulai_leleh", 0.3), 0.5))
+        cx, cy, w, h = x, y - 60 * s, 170 * s, 64 * s
+        sag = melt * 18 * s
+        d.polygon([(cx - w / 2, cy - h / 2), (cx + w / 2, cy - h / 2), (cx + w / 2, cy + h / 2), (cx, cy + h / 2 + sag),
+                   (cx - w / 2, cy + h / 2)], fill=(122, 70, 40), **o)
+        for k2 in (1, 2):
+            gx = cx + w / 2 - k2 * 42 * s
+            d.line([(gx, cy - h / 2 + 8 * s), (gx, cy + h / 2 - 4 * s)], fill=(90, 50, 28), width=max(int(5 * s), 2))
+        d.rectangle([cx - w / 2, cy - h / 2, cx - w * 0.05, cy + h / 2], fill=(206, 52, 66), **o)
+        d.text((cx - w * 0.27, cy), "COKLAT", font=font(22 * s), anchor="mm", fill=(255, 235, 200))
+        if melt > 0:
+            for i, dx in enumerate((-10, 25, 60)):
+                L = (40 + 30 * (i % 2)) * melt * s
+                xx = cx + dx * s
+                d.rounded_rectangle([xx - 9 * s, cy + h / 2 - 6 * s, xx + 9 * s, cy + h / 2 + L], int(9 * s), fill=(110, 62, 35))
+                d.ellipse([xx - 13 * s, cy + h / 2 + L - 10 * s, xx + 13 * s, cy + h / 2 + L + 14 * s], fill=(110, 62, 35))
+    elif k in ("radar", "gelombang"):
+        f2 = p.get("arah", 1)
+        if k == "radar":
+            d.rectangle([x - 150 * s, y - 430 * s, x + 150 * s, y], fill=col or (92, 104, 128), **o)
+            d.rectangle([x - 120 * s, y - 330 * s, x + 120 * s, y - 180 * s], fill=(40, 40, 56), **o)
+            pulse = 0.5 + 0.5 * math.sin(t * 8)
+            d.ellipse([x - 60 * s, y - 300 * s, x + 60 * s, y - 210 * s], fill=mix((255, 120, 40), (255, 220, 120), pulse), outline=INK, width=max(int(5 * s), 2))
+            for i in range(3):
+                dx = x - 90 * s + i * 90 * s
+                d.ellipse([dx - 30 * s, y - 140 * s, dx + 30 * s, y - 80 * s], fill=(240, 236, 220), outline=INK, width=max(int(5 * s), 2))
+                ang = math.sin(t * (2 + i)) * 1.2
+                d.line([(dx, y - 110 * s), (dx + math.sin(ang) * 24 * s, y - 110 * s - math.cos(ang) * 24 * s)], fill=(200, 40, 40), width=max(int(4 * s), 2))
+            for i in range(4):
+                on = int(t * 4 + i) % 2 == 0
+                d.rectangle([x - 110 * s + i * 60 * s, y - 400 * s, x - 80 * s + i * 60 * s, y - 375 * s], fill=(120, 230, 120) if on else (60, 80, 60), outline=INK, width=3)
+            hx, hy = x + f2 * 150 * s, y - 255 * s
+            d.polygon([(hx, hy - 30 * s), (hx + f2 * 90 * s, hy - 70 * s), (hx + f2 * 90 * s, hy + 70 * s), (hx, hy + 30 * s)], fill=(170, 176, 190), **o)
+            ox, oy = hx + f2 * 90 * s, hy
+        else:
+            ox, oy = x, y - p.get("tinggi", 250) * s
+        if p.get("nyala", True):
+            base = 0 if f2 > 0 else 180
+            for i in range(5):
+                ph = (t * 1.3 + i / 5) % 1
+                rr = (30 + ph * 380) * s
+                al = int(230 * (1 - ph))
+                d.arc([ox - rr, oy - rr, ox + rr, oy + rr], base - 35, base + 35, fill=(255, 205, 90, al), width=max(int(12 * s), 3))
+    elif k == "jagung":
+        d.chord([x - 120 * s, y - 150 * s, x + 120 * s, y + 40 * s], 0, 180, fill=col or (70, 120, 200), **o)
+        pop = ease(phase(t, dur, p.get("mulai_pop", 0.3), 0.55)) if a == "pop" else p.get("pop", 0)
+        rnd = random.Random(4)
+        for i in range(20):
+            bx, by0 = x + rnd.uniform(-85, 85) * s, y - 55 * s - rnd.uniform(0, 25) * s
+            hh, drift = rnd.uniform(160, 360) * s, rnd.uniform(-60, 60) * s
+            local = clamp(pop * 1.7 - i / 20 * 0.7)
+            if local <= 0:
+                d.ellipse([bx - 8 * s, by0 - 6 * s, bx + 8 * s, by0 + 6 * s], fill=(250, 200, 60), outline=INK, width=2)
+                continue
+            yy = by0 - math.sin(local * math.pi) * hh - (1 - (1 - local) ** 2) * 30 * s
+            xx = bx + drift * local
+            for ox2, oy2 in ((-11, 0), (11, 0), (0, -11), (0, 6)):
+                d.ellipse([xx + ox2 * s - 13 * s, yy + oy2 * s - 13 * s, xx + ox2 * s + 13 * s, yy + oy2 * s + 13 * s], fill=(255, 250, 230), outline=INK, width=2)
+            d.ellipse([xx - 5 * s, yy - 3 * s, xx + 5 * s, yy + 5 * s], fill=(250, 200, 60))
+        if 0 < pop < 1:
+            d.text((x + 150 * s, y - 330 * s), "POP!", font=font(80 * s), anchor="mm", fill=(255, 255, 255), stroke_width=7, stroke_fill=INK)
+    elif k == "telur":
+        m = p.get("mulai_ledak", 0.5)
+        tf = t / max(dur, 0.01)
+        if a == "ledak" and tf >= m:
+            b = ease(clamp((tf - m) / 0.08))
+            d.polygon([(x - 50 * s, y), (x - 50 * s, y - 50 * s), (x - 30 * s, y - 35 * s), (x - 15 * s, y - 60 * s), (x, y - 40 * s), (x, y)], fill=(255, 248, 235), **o)
+            d.polygon([(x + 10 * s, y), (x + 10 * s, y - 45 * s), (x + 28 * s, y - 60 * s), (x + 40 * s, y - 38 * s), (x + 55 * s, y - 52 * s), (x + 55 * s, y)], fill=(255, 248, 235), **o)
+            rnd = random.Random(9)
+            for i in range(12):
+                ang = -math.pi / 2 + rnd.uniform(-1.3, 1.3)
+                dist = b * rnd.uniform(120, 300) * s
+                bx, by = x + math.cos(ang) * dist, y - 70 * s + math.sin(ang) * dist + (tf - m) * 200 * s
+                r2 = rnd.uniform(14, 30) * s
+                d.ellipse([bx - r2, by - r2, bx + r2, by + r2], fill=(255, 200, 40) if i % 3 else (255, 252, 240), outline=INK, width=3)
+            if tf - m < 0.5:
+                d.text((x, y - 360 * s), "DUAR!", font=font(110 * s), anchor="mm", fill=(255, 120, 60), stroke_width=9, stroke_fill=INK)
+        else:
+            if a == "ledak" and tf > m - 0.3: x += math.sin(t * 60) * 7 * s * (tf - m + 0.3) / 0.3
+            d.ellipse([x - 48 * s, y - 135 * s, x + 48 * s, y], fill=(255, 248, 235), **o)
+            d.ellipse([x - 26 * s, y - 112 * s, x - 10 * s, y - 80 * s], fill=(255, 255, 255))
+    elif k == "cipratan":
+        rnd = random.Random(12)
+        d.ellipse([x - 70 * s, y - 60 * s, x + 70 * s, y + 50 * s], fill=(255, 252, 240), outline=INK, width=4)
+        for i in range(8):
+            ang = i * 0.785 + rnd.uniform(-0.2, 0.2)
+            dist = rnd.uniform(60, 95) * s
+            r2 = rnd.uniform(14, 24) * s
+            bx, by = x + math.cos(ang) * dist, y + math.sin(ang) * dist * 0.8
+            d.ellipse([bx - r2, by - r2, bx + r2, by + r2], fill=(255, 252, 240), outline=INK, width=4)
+        d.ellipse([x - 34 * s, y - 28 * s, x + 34 * s, y + 30 * s], fill=(255, 196, 40), outline=INK, width=4)
+        drip = (t * 60) % 80
+        d.ellipse([x + 20 * s, y + 40 * s + drip * s, x + 34 * s, y + 60 * s + drip * s], fill=(255, 196, 40))
+    elif k == "microwave":
+        if p.get("model", "modern") == "kuno":
+            d.rounded_rectangle([x - 160 * s, y - 640 * s, x + 160 * s, y], int(16 * s), fill=col or (214, 204, 182), **o)
+            d.rounded_rectangle([x - 120 * s, y - 590 * s, x + 120 * s, y - 380 * s], int(10 * s), fill=(50, 46, 60), **o)
+            glow = 0.5 + 0.5 * math.sin(t * 5)
+            d.rectangle([x - 95 * s, y - 560 * s, x + 95 * s, y - 410 * s], fill=mix((90, 70, 50), (255, 170, 80), glow * 0.6))
+            for i in range(3):
+                dx = x - 80 * s + i * 80 * s
+                d.ellipse([dx - 26 * s, y - 330 * s, dx + 26 * s, y - 278 * s], fill=(70, 70, 82), outline=INK, width=4)
+            for i in range(5):
+                d.line([(x - 120 * s, y - 220 * s + i * 30 * s), (x + 120 * s, y - 220 * s + i * 30 * s)], fill=INK, width=max(int(5 * s), 2))
+            if p.get("teks"):
+                d.rounded_rectangle([x - 90 * s, y - 680 * s, x + 90 * s, y - 625 * s], 10, fill=(255, 220, 60), **o)
+                d.text((x, y - 652 * s), p["teks"], font=font(40 * s), anchor="mm", fill=INK)
+        else:
+            d.rounded_rectangle([x - 170 * s, y - 200 * s, x + 170 * s, y], int(18 * s), fill=col or (236, 236, 242), **o)
+            d.rounded_rectangle([x - 145 * s, y - 175 * s, x + 60 * s, y - 25 * s], int(12 * s), fill=(40, 40, 52), **o)
+            glow = 0.5 + 0.5 * math.sin(t * 4)
+            d.rounded_rectangle([x - 132 * s, y - 162 * s, x + 47 * s, y - 38 * s], int(10 * s), fill=mix((255, 190, 90), (255, 230, 150), glow))
+            ang = t * 2
+            d.ellipse([x - 70 * s + math.cos(ang) * 14 * s, y - 95 * s, x - 10 * s + math.cos(ang) * 14 * s, y - 60 * s], fill=(214, 90, 80), outline=INK, width=3)
+            d.rounded_rectangle([x + 78 * s, y - 175 * s, x + 150 * s, y - 135 * s], 6, fill=(30, 40, 30), outline=INK, width=3)
+            d.text((x + 114 * s, y - 155 * s), "0:30", font=font(26 * s), anchor="mm", fill=(120, 255, 140))
+            for r_ in range(3):
+                for c_ in range(2):
+                    d.ellipse([x + 85 * s + c_ * 34 * s, y - 115 * s + r_ * 30 * s, x + 107 * s + c_ * 34 * s, y - 93 * s + r_ * 30 * s], fill=(200, 200, 210), outline=INK, width=2)
+    elif k == "molekul":  # molekul air bergetar di dalam makanan
+        cx, cy, R = x, y - 200 * s, 230 * s
+        d.ellipse([cx - R, cy - R, cx + R, cy + R], fill=col or (250, 214, 130), **o)
+        amp = p.get("getar", 0.2)
+        if a == "getar": amp = 0.15 + 0.85 * ease(phase(t, dur, p.get("mulai", 0.1), 0.6))
+        hot = mix((255, 255, 255), (255, 120, 80), amp)
+        rnd = random.Random(21)
+        for i in range(7):
+            ang, rr = rnd.random() * 6.283, rnd.uniform(0.1, 0.62) * R
+            mx, my = cx + math.cos(ang) * rr, cy + math.sin(ang) * rr
+            jx = math.sin(t * (30 + i * 3) + i) * 22 * amp * s
+            jy = math.cos(t * (27 + i * 4) + i) * 22 * amp * s
+            rot = t * 6 * amp + i
+            mx, my = mx + jx, my + jy
+            for side in (-1, 1):
+                hx2, hy2 = mx + math.cos(rot + side * 0.9) * 44 * s, my + math.sin(rot + side * 0.9) * 44 * s
+                d.line([(mx, my), (hx2, hy2)], fill=INK, width=max(int(5 * s), 2))
+                d.ellipse([hx2 - 14 * s, hy2 - 14 * s, hx2 + 14 * s, hy2 + 14 * s], fill=hot, outline=INK, width=3)
+            d.ellipse([mx - 26 * s, my - 26 * s, mx + 26 * s, my + 26 * s], fill=(80, 150, 230), outline=INK, width=4)
+        if amp > 0.6:
+            for i in range(3):
+                bx = cx - 80 * s + i * 80 * s
+                ph = (t * 1.5 + i * 0.3) % 1
+                pts = [(bx + math.sin(ph * 6 + k3 * 0.8) * 14 * s, cy - R - 20 * s - k3 * 22 * s - ph * 60 * s) for k3 in range(6)]
+                d.line(pts, fill=(255, 140, 90, int(255 * (1 - ph))), width=max(int(9 * s), 3))
     elif k == "teks":
         sz = p.get("ukuran", 140)
         d.text((x, y - 120 * s), p.get("teks", "").replace("→", "»"), font=font(sz * s), anchor="mm",
@@ -737,6 +905,22 @@ def sfx(kind):
             c = (np.sin(2 * np.pi * (500 + i * 140 + 2500 * tt) * tt) * np.exp(-30 * tt) * 0.15).astype(np.float32)
             st = int(i * 0.15 * SR); out[st:st + len(c)] += c
         return out
+    if kind == "popcorn":  # rentetan letupan
+        out = np.zeros(int(1.8 * SR), np.float32); rnd = random.Random(14)
+        for i in range(16):
+            tt = np.arange(int(0.05 * SR)) / SR
+            c = (noise(len(tt), 50 + i, 3) * np.exp(-60 * tt) * 0.35 + np.sin(2 * np.pi * rnd.uniform(600, 1100) * tt) * np.exp(-50 * tt) * 0.15).astype(np.float32)
+            st = int(rnd.uniform(0, 1.6) * SR); out[st:st + len(c)] += c
+        return out
+    if kind == "splat":
+        tt = np.arange(int(0.4 * SR)) / SR
+        return (noise(len(tt), 31, 25) * np.exp(-12 * tt) * 0.9 + np.sin(2 * np.pi * (220 - 300 * tt) * tt) * np.exp(-10 * tt) * 0.3).astype(np.float32)
+    if kind == "microwave":  # dengung lalu "TING!"
+        tt = np.arange(int(1.6 * SR)) / SR
+        hum = (np.sin(2 * np.pi * 120 * tt) * 0.06 + np.sin(2 * np.pi * 240 * tt) * 0.03) * (tt < 1.0)
+        out = hum.astype(np.float32)
+        c = tone(1760, 0.6, 0.3, 5); st = int(1.0 * SR); out[st:st + len(c)] += c[:len(out) - st]
+        return out
     if kind == "sedih":  # dua nada turun "wah-wah"
         return np.concatenate([tone(392, 0.35, 0.18, 3), tone(330, 0.6, 0.18, 3)])
     return np.zeros(1, np.float32)
@@ -845,7 +1029,7 @@ def main():
         if s.get("efek") in ("guncang", "puing"): add(buf, sfx("boom"), t0 + 0.1)
         if s.get("efek") == "kilat": add(buf, sfx("ding"), t0 + 0.05)
         for pr in s.get("props", []):
-            if pr.get("anim") == "muncul": add(buf, sfx("pop") * 0.7, t0 + pr.get("mulai", 0.2))
+            if pr.get("anim") == "muncul": add(buf, sfx("pop") * 0.7, t0 + (pr["mulai_rel"] * dur if "mulai_rel" in pr else pr.get("mulai", 0.2)))
         for fx in s.get("sfx", []):
             add(buf, sfx(fx["jenis"]) * fx.get("vol", 1.0), t0 + dur * fx.get("mulai", 0.0))
         for a in s.get("aktor", []):  # langkah kaki otomatis saat berjalan
