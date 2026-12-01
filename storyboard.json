@@ -1,5 +1,5 @@
 {
-  "judul": "Cokelat di Sakunya Meleleh... Lahirlah Microwave",
+  "judul": "Dokter Ini Sengaja Meminum Segelas Kuman",
   "tts": "auto",
   "suara": "id-ID-ArdiNeural",
   "kecepatan": "+8%",
@@ -8,129 +8,290 @@
   "musik": true,
   "voice": null,
   "tokoh": {
-    "percy": {
-      "warna": "#5d6d8a",
+    "barry": {
+      "warna": "#f4f4f8",
       "kulit": "#ffd9b8",
       "topi": "rambut",
-      "warna_rambut": "#c9c4cf",
-      "kacamata": true,
+      "warna_rambut": "#7a4a2a",
       "jas": true,
-      "warna_dasi": "#d4a73a"
+      "warna_dasi": "#3d5a98"
     },
-    "rekan": {
-      "warna": "#c44536",
+    "senior": {
+      "warna": "#7b2d3b",
       "kulit": "#f6c99a",
       "topi": "rambut",
-      "warna_rambut": "#2b2b2b",
+      "warna_rambut": "#d8d8de",
+      "jenggot": true,
+      "kacamata": true
+    },
+    "senior2": {
+      "warna": "#2b2d42",
+      "kulit": "#f1c08f",
+      "topi": "rambut",
+      "warna_rambut": "#8a8a90",
       "kumis": true
     },
-    "remaja": {
-      "warna": "#f2a541",
+    "pasien": {
+      "warna": "#5b7bd5",
       "kulit": "#f1c08f",
       "topi": "rambut",
       "warna_rambut": "#3c2828"
+    },
+    "warga": {
+      "warna": "#e07a5f",
+      "kulit": "#ffd6a5",
+      "topi": "kerudung",
+      "warna_topi": "#9b5de5"
+    },
+    "warga2": {
+      "warna": "#f2a541",
+      "kulit": "#e8b48a",
+      "topi": "peci"
     }
   },
   "scenes": [
     {
-      "narasi": "Cokelat di saku pria ini MELELEH... dan dari situ lahir alat yang ada di DAPURMU.",
+      "narasi": "Dokter ini sengaja MEMINUM segelas kuman... dengan sukarela.",
       "set": "lab",
       "kamera": "zoom-in",
       "efek": "kilat",
       "mood": "misteri",
       "aktor": [
         {
-          "id": "percy",
-          "x": 0.64,
+          "id": "barry",
+          "x": 0.62,
+          "aksi": "diam",
+          "aksi_akhir": "senang",
+          "ganti": 0.85,
+          "hadap": -1
+        }
+      ],
+      "props": [
+        {
+          "jenis": "gelas",
+          "x": 0.575,
+          "dy": -250,
+          "skala": 0.7,
+          "anim": "habis",
+          "mulai_minum": 0.3,
+          "depan": true,
+          "tanpa_bayangan": true
+        },
+        {
+          "jenis": "teks",
+          "x": 0.5,
+          "dy": -780,
+          "teks": "KUMAN?!",
+          "ukuran": 130,
+          "anim": "muncul",
+          "mulai_rel": 0.25
+        }
+      ],
+      "sfx": [
+        {
+          "jenis": "gelembung",
+          "mulai": 0.35
+        }
+      ]
+    },
+    {
+      "narasi": "Dulu, semua dokter yakin luka lambung itu gara-gara STRES dan asam lambung.",
+      "set": "rumahsakit",
+      "kamera": "geser-kanan",
+      "mood": "tegang",
+      "aktor": [
+        {
+          "id": "senior",
+          "x": 0.3,
+          "aksi": "sombong"
+        },
+        {
+          "id": "pasien",
+          "x": 0.68,
+          "aksi": "sedih",
+          "hadap": -1
+        }
+      ],
+      "props": [
+        {
+          "jenis": "teks",
+          "x": 0.5,
+          "dy": -560,
+          "teks": "STRES?",
+          "ukuran": 130,
+          "anim": "muncul",
+          "mulai_rel": 0.45
+        }
+      ]
+    },
+    {
+      "narasi": "Padahal, satu dari SEPULUH orang dewasa mengalaminya.",
+      "set": "rumahsakit",
+      "kamera": "zoom-out",
+      "mood": "tegang",
+      "aktor": [
+        {
+          "id": "pasien",
+          "x": 0.24,
+          "aksi": "sedih"
+        },
+        {
+          "id": "warga",
+          "x": 0.5,
+          "aksi": "sedih"
+        },
+        {
+          "id": "warga2",
+          "x": 0.76,
+          "aksi": "sedih",
+          "hadap": -1
+        }
+      ],
+      "props": [
+        {
+          "jenis": "teks",
+          "x": 0.5,
+          "dy": -560,
+          "teks": "1 DARI 10",
+          "ukuran": 130,
+          "anim": "muncul",
+          "mulai_rel": 0.3
+        }
+      ],
+      "sfx": [
+        {
+          "jenis": "sedih",
+          "mulai": 0.6
+        }
+      ]
+    },
+    {
+      "narasi": "Tapi dokter muda bernama Barry yakin, penyebabnya BAKTERI.",
+      "set": "lab",
+      "kamera": "dekat",
+      "fokus": "barry",
+      "mood": "misteri",
+      "aktor": [
+        {
+          "id": "barry",
+          "x": 0.62,
+          "aksi": "bicara",
+          "aksi_akhir": "tunjuk",
+          "ganti": 0.6,
+          "hadap": -1
+        }
+      ],
+      "props": [
+        {
+          "jenis": "meja",
+          "x": 0.28
+        },
+        {
+          "jenis": "cawan",
+          "x": 0.28,
+          "dy": -195,
+          "skala": 0.9,
+          "tanpa_bayangan": true
+        }
+      ],
+      "sfx": [
+        {
+          "jenis": "kilau",
+          "mulai": 0.65
+        }
+      ]
+    },
+    {
+      "narasi": "Para dokter senior menertawakannya.",
+      "set": "ruangan",
+      "kamera": "dekat",
+      "mood": "ceria",
+      "durasi_min": 3.0,
+      "aktor": [
+        {
+          "id": "barry",
+          "x": 0.2,
+          "aksi": "diam"
+        },
+        {
+          "id": "senior",
+          "x": 0.55,
+          "aksi": "tertawa",
+          "hadap": -1
+        },
+        {
+          "id": "senior2",
+          "x": 0.82,
+          "aksi": "tertawa",
+          "hadap": -1
+        }
+      ],
+      "bubble": {
+        "oleh": "senior",
+        "teks": "\"Kuman mati kena asam lambung, bodoh!\"",
+        "mulai": 0.1
+      }
+    },
+    {
+      "narasi": "Makalahnya DITOLAK. Pasien tetap harus minum obat terus-terusan.",
+      "set": "ruangan",
+      "kamera": "zoom-in",
+      "mood": "tegang",
+      "aktor": [
+        {
+          "id": "barry",
+          "x": 0.8,
+          "aksi": "sedih",
+          "hadap": -1
+        }
+      ],
+      "props": [
+        {
+          "jenis": "kertas",
+          "x": 0.4,
+          "dy": -160,
+          "teks": "MAKALAH",
+          "cap": "DITOLAK",
+          "mulai_cap": 0.12,
+          "skala": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "jenis": "boom",
+          "mulai": 0.12,
+          "vol": 0.5
+        },
+        {
+          "jenis": "sedih",
+          "mulai": 0.5
+        }
+      ]
+    },
+    {
+      "narasi": "Jadi Barry mengambil bakteri itu dari pasien... lalu MEMINUMNYA.",
+      "set": "lab",
+      "kamera": "dekat",
+      "fokus": "barry",
+      "mood": "tegang",
+      "aktor": [
+        {
+          "id": "barry",
+          "x": 0.6,
           "aksi": "pikir",
-          "aksi_akhir": "kaget",
+          "aksi_akhir": "diam",
           "ganti": 0.45,
           "hadap": -1
         }
       ],
       "props": [
         {
-          "jenis": "radar",
-          "x": 0.2,
-          "arah": 1,
-          "skala": 0.95
-        },
-        {
-          "jenis": "cokelat",
-          "x": 0.6,
-          "dy": -215,
-          "skala": 0.75,
-          "anim": "leleh",
-          "mulai_leleh": 0.2,
-          "depan": true,
-          "tanpa_bayangan": true
-        }
-      ]
-    },
-    {
-      "narasi": "Namanya Percy. Dia putus sekolah di kelas LIMA, tapi jadi salah satu ahli radar terbaik di dunia.",
-      "set": "lab",
-      "kamera": "geser-kanan",
-      "mood": "ceria",
-      "aktor": [
-        {
-          "id": "percy",
-          "x": 0.28,
-          "jalan_ke": 0.52,
-          "mulai": 0.1,
-          "lama": 0.45,
-          "aksi": "bicara",
-          "aksi_akhir": "sombong",
-          "ganti": 0.7
-        }
-      ],
-      "props": [
-        {
-          "jenis": "radar",
-          "x": 0.84,
-          "arah": -1,
-          "nyala": false
-        },
-        {
-          "jenis": "teks",
-          "x": 0.42,
-          "dy": -740,
-          "teks": "KELAS 5",
-          "ukuran": 120,
-          "anim": "muncul",
-          "mulai_rel": 0.3
-        }
-      ]
-    },
-    {
-      "narasi": "Suatu hari, dia berdiri di depan mesin radar yang menyala. Tiba-tiba, cokelat di sakunya MELELEH.",
-      "set": "lab",
-      "kamera": "dekat",
-      "fokus": "percy",
-      "mood": "tegang",
-      "aktor": [
-        {
-          "id": "percy",
-          "x": 0.64,
-          "aksi": "diam",
-          "aksi_akhir": "kaget",
-          "ganti": 0.62,
-          "hadap": -1
-        }
-      ],
-      "props": [
-        {
-          "jenis": "radar",
-          "x": 0.22,
-          "arah": 1
-        },
-        {
-          "jenis": "cokelat",
-          "x": 0.6,
-          "dy": -215,
-          "skala": 0.75,
-          "anim": "leleh",
-          "mulai_leleh": 0.55,
+          "jenis": "gelas",
+          "x": 0.555,
+          "dy": -250,
+          "skala": 0.7,
+          "anim": "habis",
+          "mulai_minum": 0.55,
           "depan": true,
           "tanpa_bayangan": true
         }
@@ -138,367 +299,209 @@
       "sfx": [
         {
           "jenis": "tegang",
-          "mulai": 0.15
+          "mulai": 0.05,
+          "vol": 0.7
+        },
+        {
+          "jenis": "gelembung",
+          "mulai": 0.6
         }
       ]
     },
     {
-      "narasi": "Rekan kerjanya cuma tertawa.",
-      "set": "lab",
-      "kamera": "dekat",
-      "mood": "ceria",
-      "durasi_min": 2.8,
-      "aktor": [
-        {
-          "id": "percy",
-          "x": 0.28,
-          "aksi": "diam"
-        },
-        {
-          "id": "rekan",
-          "x": 0.64,
-          "aksi": "tertawa",
-          "hadap": -1
-        }
-      ],
-      "bubble": {
-        "oleh": "rekan",
-        "teks": "\"Itu badanmu aja yang kepanasan!\"",
-        "mulai": 0.12
-      }
-    },
-    {
-      "narasi": "Percy diam saja. Dia menaruh jagung di depan mesin itu...",
+      "narasi": "Lima hari kemudian, dia muntah setiap pagi.",
       "set": "lab",
       "kamera": "geser-kiri",
+      "transisi": "hitam",
       "mood": "tegang",
-      "aktor": [
-        {
-          "id": "percy",
-          "x": 0.86,
-          "aksi": "pikir",
-          "hadap": -1
-        }
-      ],
-      "props": [
-        {
-          "jenis": "radar",
-          "x": 0.17,
-          "arah": 1,
-          "skala": 0.9
-        },
-        {
-          "jenis": "meja",
-          "x": 0.56
-        },
-        {
-          "jenis": "jagung",
-          "x": 0.56,
-          "dy": -205,
-          "tanpa_bayangan": true
-        }
-      ]
-    },
-    {
-      "narasi": "dan jagungnya meletup jadi POPCORN!",
-      "set": "lab",
-      "kamera": "zoom-in",
-      "efek": "kilat",
-      "mood": "ceria",
-      "durasi_min": 2.8,
-      "aktor": [
-        {
-          "id": "percy",
-          "x": 0.8,
-          "aksi": "senang",
-          "hadap": -1
-        }
-      ],
-      "props": [
-        {
-          "jenis": "radar",
-          "x": 0.17,
-          "arah": 1,
-          "skala": 0.9
-        },
-        {
-          "jenis": "meja",
-          "x": 0.56
-        },
-        {
-          "jenis": "jagung",
-          "x": 0.56,
-          "dy": -205,
-          "anim": "pop",
-          "mulai_pop": 0.08,
-          "tanpa_bayangan": true
-        }
-      ],
-      "sfx": [
-        {
-          "jenis": "popcorn",
-          "mulai": 0.08
-        }
-      ]
-    },
-    {
-      "narasi": "Besoknya dia mencoba TELUR. Rekannya mendekat, penasaran...",
-      "set": "lab",
-      "kamera": "geser-kanan",
-      "mood": "tegang",
-      "aktor": [
-        {
-          "id": "percy",
-          "x": 0.86,
-          "aksi": "diam",
-          "hadap": -1
-        },
-        {
-          "id": "rekan",
-          "x": 1.05,
-          "jalan_ke": 0.62,
-          "mulai": 0.25,
-          "lama": 0.55,
-          "aksi": "pikir",
-          "hadap": -1,
-          "dy": 40,
-          "skala": 1.05
-        }
-      ],
-      "props": [
-        {
-          "jenis": "radar",
-          "x": 0.14,
-          "arah": 1,
-          "skala": 0.85
-        },
-        {
-          "jenis": "meja",
-          "x": 0.45
-        },
-        {
-          "jenis": "telur",
-          "x": 0.45,
-          "dy": -205,
-          "tanpa_bayangan": true
-        }
-      ]
-    },
-    {
-      "narasi": "dan telurnya MELEDAK tepat di wajahnya!",
-      "set": "lab",
-      "kamera": "dekat",
-      "fokus": "rekan",
-      "mood": "ceria",
       "durasi_min": 3.0,
       "aktor": [
         {
-          "id": "percy",
-          "x": 0.86,
-          "aksi": "diam",
-          "aksi_akhir": "tertawa",
-          "ganti": 0.5,
-          "hadap": -1
-        },
-        {
-          "id": "rekan",
+          "id": "barry",
           "x": 0.62,
-          "aksi": "pikir",
-          "aksi_akhir": "kaget",
-          "ganti": 0.36,
-          "hadap": -1,
-          "dy": 40,
-          "skala": 1.05
+          "aksi": "sedih",
+          "hadap": -1
         }
       ],
       "props": [
         {
-          "jenis": "radar",
-          "x": 0.14,
-          "arah": 1,
-          "skala": 0.85
-        },
-        {
-          "jenis": "meja",
-          "x": 0.45
-        },
-        {
-          "jenis": "telur",
-          "x": 0.45,
-          "dy": -205,
-          "anim": "ledak",
-          "mulai_ledak": 0.33,
-          "tanpa_bayangan": true
-        },
-        {
-          "jenis": "cipratan",
-          "x": 0.6,
-          "dy": -372,
-          "skala": 0.85,
-          "anim": "muncul",
-          "mulai_rel": 0.36,
-          "depan": true,
+          "jenis": "kalender",
+          "x": 0.24,
+          "dy": -380,
+          "dari": 1,
+          "ke": 5,
+          "label": "HARI KE",
           "tanpa_bayangan": true
         }
       ],
       "sfx": [
         {
-          "jenis": "boom",
-          "mulai": 0.33,
-          "vol": 0.6
+          "jenis": "tik",
+          "mulai": 0.0
         },
         {
-          "jenis": "splat",
-          "mulai": 0.36
+          "jenis": "sedih",
+          "mulai": 0.6
         }
       ]
     },
     {
-      "narasi": "Kamu tahu, mesin itu memancarkan gelombang MIKRO. Gelombang ini bikin air di dalam makanan bergetar super cepat.",
+      "narasi": "Hari kesepuluh, lambungnya penuh bakteri dan meradang.",
       "set": "lab",
       "kamera": "zoom-in",
-      "mood": "misteri",
+      "mood": "tegang",
       "props": [
         {
-          "jenis": "gelombang",
-          "x": 0.08,
-          "arah": 1,
-          "tinggi": 520,
-          "skala": 1.3
-        },
-        {
-          "jenis": "molekul",
-          "x": 0.56,
-          "dy": -260,
-          "skala": 1.25,
-          "anim": "getar",
-          "mulai": 0.3,
+          "jenis": "lambung",
+          "x": 0.48,
+          "dy": -220,
+          "skala": 1.35,
+          "bakteri": 1,
+          "anim": "radang",
+          "mulai": 0.15,
           "tanpa_bayangan": true
         },
         {
           "jenis": "teks",
           "x": 0.5,
           "dy": -880,
-          "teks": "GELOMBANG MIKRO",
-          "ukuran": 76,
+          "teks": "HARI KE 10",
+          "ukuran": 100,
           "anim": "muncul",
-          "mulai_rel": 0.2
+          "mulai_rel": 0.05
+        }
+      ],
+      "sfx": [
+        {
+          "jenis": "tegang",
+          "mulai": 0.2
         }
       ]
     },
     {
-      "narasi": "Getaran itu berubah jadi PANAS. Makanan matang dari dalam.",
-      "set": "lab",
-      "kamera": "zoom-out",
+      "narasi": "Kamu tahu, bakteri ini bikin semacam tameng kimia yang menetralkan asam di sekitarnya.",
+      "set": "laut",
+      "kamera": "zoom-in",
       "mood": "misteri",
-      "aktor": [
-        {
-          "id": "percy",
-          "x": 0.76,
-          "aksi": "tunjuk",
-          "hadap": -1,
-          "skala": 0.85
-        }
-      ],
       "props": [
         {
-          "jenis": "gelombang",
-          "x": 0.06,
-          "arah": 1,
-          "tinggi": 520,
-          "skala": 1.3
-        },
-        {
-          "jenis": "molekul",
-          "x": 0.45,
-          "dy": -260,
-          "skala": 1.15,
-          "getar": 1.0,
+          "jenis": "bakteri",
+          "x": 0.5,
+          "dy": -120,
+          "skala": 1.9,
+          "hujan_asam": true,
+          "payung": true,
+          "mulai_payung": 0.45,
           "tanpa_bayangan": true
         }
       ],
       "sfx": [
         {
           "jenis": "kilau",
-          "mulai": 0.3
+          "mulai": 0.45
         }
       ]
     },
     {
-      "narasi": "Microwave pertamanya hampir setinggi orang dewasa, beratnya lebih dari 300 KILO.",
-      "set": "lab",
+      "narasi": "Kayak bawa PAYUNG waktu hujan asam. Makanya dia betah di lambung.",
+      "set": "laut",
       "kamera": "zoom-out",
+      "mood": "misteri",
+      "props": [
+        {
+          "jenis": "bakteri",
+          "x": 0.5,
+          "dy": -120,
+          "skala": 1.9,
+          "hujan_asam": true,
+          "payung": true,
+          "mulai_payung": 0.0,
+          "tanpa_bayangan": true
+        }
+      ]
+    },
+    {
+      "narasi": "Barry sembuh dengan ANTIBIOTIK. Sekarang, luka lambung bisa disembuhkan.",
+      "set": "rumahsakit",
+      "kamera": "geser-kanan",
+      "efek": "kilat",
       "mood": "epik",
       "aktor": [
         {
-          "id": "percy",
-          "x": 0.2,
-          "aksi": "sombong"
+          "id": "barry",
+          "x": 0.3,
+          "aksi": "senang"
         },
         {
-          "id": "rekan",
-          "x": 0.8,
-          "aksi": "kaget",
+          "id": "pasien",
+          "x": 0.7,
+          "aksi": "sedih",
+          "aksi_akhir": "senang",
+          "ganti": 0.45,
           "hadap": -1
         }
       ],
       "props": [
         {
-          "jenis": "microwave",
-          "model": "kuno",
+          "jenis": "pil",
           "x": 0.5,
-          "teks": "1947"
-        },
-        {
-          "jenis": "teks",
-          "x": 0.5,
-          "dy": -860,
-          "teks": "300+ KG",
-          "ukuran": 130,
-          "anim": "muncul",
-          "mulai_rel": 0.55
-        }
-      ],
-      "sfx": [
-        {
-          "jenis": "boom",
-          "mulai": 0.05,
-          "vol": 0.4
+          "dy": -460,
+          "skala": 1.4,
+          "anim": "melayang",
+          "tanpa_bayangan": true
         }
       ]
     },
     {
-      "narasi": "Sekarang, mesin raksasa itu muat di atas meja DAPURMU.",
-      "set": "dapur",
-      "kamera": "dekat-tengah",
-      "fokus_y": 1000,
-      "mood": "ceria",
-      "durasi_min": 3.6,
+      "narasi": "Dan para dokter yang dulu menertawakannya... melihat Barry dan rekannya menerima HADIAH NOBEL.",
+      "set": "istana",
+      "kamera": "zoom-out",
+      "mood": "epik",
+      "durasi_min": 4.5,
       "aktor": [
         {
-          "id": "remaja",
-          "x": 0.3,
+          "id": "senior",
+          "x": 0.18,
+          "aksi": "sombong",
+          "aksi_akhir": "kaget",
+          "ganti": 0.6
+        },
+        {
+          "id": "barry",
+          "x": 0.5,
           "aksi": "diam",
           "aksi_akhir": "senang",
-          "ganti": 0.7
+          "ganti": 0.65
+        },
+        {
+          "id": "senior2",
+          "x": 0.82,
+          "aksi": "sombong",
+          "aksi_akhir": "kaget",
+          "ganti": 0.6,
+          "hadap": -1
         }
       ],
       "props": [
         {
-          "jenis": "microwave",
-          "model": "modern",
-          "x": 0.66,
-          "dy": -330,
-          "skala": 1.15,
+          "jenis": "medali",
+          "x": 0.5,
+          "dy": -560,
+          "skala": 0.85,
           "anim": "muncul",
-          "mulai_rel": 0.15,
+          "mulai_rel": 0.62,
           "tanpa_bayangan": true
         }
       ],
       "sfx": [
         {
-          "jenis": "microwave",
-          "mulai": 0.45
+          "jenis": "ding",
+          "mulai": 0.62
+        },
+        {
+          "jenis": "sorak",
+          "mulai": 0.66,
+          "vol": 0.9
         }
       ]
     }

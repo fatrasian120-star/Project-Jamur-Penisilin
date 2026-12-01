@@ -740,6 +740,91 @@ def draw_prop(d, p, x, y, t, st):
             for r_ in range(3):
                 for c_ in range(2):
                     d.ellipse([x + 85 * s + c_ * 34 * s, y - 115 * s + r_ * 30 * s, x + 107 * s + c_ * 34 * s, y - 93 * s + r_ * 30 * s], fill=(200, 200, 210), outline=INK, width=2)
+    elif k == "gelas":  # gelas berisi kaldu kuman keruh
+        isi = p.get("isi", 1.0)
+        if a == "habis": isi = 1 - ease(phase(t, dur, p.get("mulai_minum", 0.3), 0.5))
+        top, bot = y - 230 * s, y
+        d.polygon([(x - 70 * s, top), (x + 70 * s, top), (x + 55 * s, bot), (x - 55 * s, bot)], fill=(230, 245, 250, 200))
+        if isi > 0.02:
+            ly = bot - (bot - top - 20 * s) * isi
+            wl = 55 * s + 15 * s * (bot - ly) / (bot - top)
+            d.polygon([(x - wl, ly), (x + wl, ly), (x + 55 * s, bot - 4 * s), (x - 55 * s, bot - 4 * s)], fill=col or (196, 206, 150))
+            rnd = random.Random(3)
+            for i in range(8):
+                bx = x + rnd.uniform(-40, 40) * s
+                by = ly + rnd.uniform(0.15, 0.9) * (bot - ly) + math.sin(t * 3 + i) * 5 * s
+                d.ellipse([bx - 9 * s, by - 5 * s, bx + 9 * s, by + 5 * s], fill=(120, 150, 80), outline=INK, width=2)
+        d.polygon([(x - 70 * s, top), (x + 70 * s, top), (x + 55 * s, bot), (x - 55 * s, bot)], outline=INK, width=max(int(7 * s), 3))
+        d.line([(x - 48 * s, top + 30 * s), (x - 40 * s, bot - 40 * s)], fill=(255, 255, 255), width=max(int(6 * s), 2))
+    elif k == "kertas":  # makalah, opsional cap "DITOLAK"
+        top = y - 380 * s
+        ang = math.sin(t * 2) * 2
+        d.polygon([(x - 130 * s, top), (x + 100 * s, top), (x + 130 * s, top + 30 * s), (x + 130 * s, top + 340 * s), (x - 130 * s, top + 340 * s)],
+                  fill=(252, 250, 242), **o)
+        d.text((x, top + 45 * s), p.get("teks", "MAKALAH"), font=font(34 * s), anchor="mm", fill=INK)
+        for i in range(7):
+            d.line([(x - 100 * s, top + 90 * s + i * 32 * s), (x + (100 - 40 * (i % 3)) * s, top + 90 * s + i * 32 * s)], fill=(170, 170, 185), width=max(int(6 * s), 2))
+        if p.get("cap"):
+            k2 = back(phase(t, dur, p.get("mulai_cap", 0.4), 0.15))
+            if k2 > 0:
+                sz = (1.8 - 0.8 * k2)
+                d.rounded_rectangle([x - 120 * s * sz, top + 140 * s - 45 * s * sz, x + 120 * s * sz, top + 140 * s + 45 * s * sz], 12,
+                                    outline=(214, 50, 50), width=max(int(9 * s), 3))
+                d.text((x, top + 140 * s), p["cap"], font=font(int(56 * s * sz)), anchor="mm", fill=(214, 50, 50))
+    elif k == "lambung":  # organ lambung kartun, bisa meradang
+        cx, cy = x, y - 260 * s
+        rad = p.get("radang", 0)
+        if a == "radang": rad = ease(phase(t, dur, p.get("mulai", 0.2), 0.6))
+        c = mix((250, 160, 170), (225, 70, 70), rad)
+        d.line([(cx - 60 * s, cy - 200 * s), (cx - 40 * s, cy - 110 * s)], fill=mix(c, INK, 0.2), width=int(40 * s))
+        d.ellipse([cx - 150 * s, cy - 130 * s, cx + 110 * s, cy + 140 * s], fill=c, **o)
+        d.ellipse([cx - 40 * s, cy - 40 * s, cx + 190 * s, cy + 160 * s], fill=c, **o)
+        d.ellipse([cx - 130 * s, cy - 110 * s, cx + 90 * s, cy + 120 * s], fill=c)
+        d.line([(cx + 170 * s, cy + 120 * s), (cx + 230 * s, cy + 190 * s)], fill=mix(c, INK, 0.2), width=int(36 * s))
+        n_b = int(p.get("bakteri", 0) * 14)
+        rnd = random.Random(6)
+        for i in range(n_b):
+            bx, by = cx + rnd.uniform(-100, 140) * s, cy + rnd.uniform(-60, 120) * s
+            wig = math.sin(t * 8 + i) * 6 * s
+            d.line([(bx - 18 * s, by + wig), (bx + 18 * s, by - wig)], fill=(90, 160, 80), width=int(14 * s))
+            d.line([(bx + 18 * s, by - wig), (bx + 32 * s, by - wig + math.sin(t * 12 + i) * 8 * s)], fill=INK, width=3)
+        if rad > 0.5:
+            for i in range(3):
+                ph = (t * 2 + i / 3) % 1
+                d.text((cx + (i - 1) * 90 * s, cy - 150 * s - ph * 60 * s), "!", font=font(60 * s), anchor="mm",
+                       fill=(255, 90, 60, int(255 * (1 - ph))), stroke_width=4, stroke_fill=INK)
+    elif k == "bakteri":  # bakteri kartun spiral + payung tameng asam
+        cx, cy = x, y - 200 * s
+        wig = math.sin(t * 6)
+        pts = [(cx - 110 * s + i * 22 * s, cy + math.sin(i * 0.9 + t * 6) * 18 * s) for i in range(11)]
+        d.line(pts, fill=INK, width=int(52 * s), joint="curve")
+        d.line(pts, fill=col or (110, 190, 110), width=int(38 * s), joint="curve")
+        for side in (-1, 1):
+            d.ellipse([cx + 90 * s + side * 12 * s - 9 * s, cy - 18 * s - 9 * s, cx + 90 * s + side * 12 * s + 9 * s, cy - 18 * s + 9 * s], fill=INK)
+        for i in range(3):
+            d.line([(cx - 110 * s, cy), (cx - 170 * s, cy + (i - 1) * 30 * s + wig * 15 * s)], fill=INK, width=max(int(5 * s), 2))
+        if p.get("payung"):
+            k2 = back(phase(t, dur, p.get("mulai_payung", 0.2), 0.3))
+            if k2 > 0:
+                uy = cy - 150 * s
+                d.chord([cx - 170 * s * k2, uy - 90 * s * k2, cx + 170 * s * k2, uy + 90 * s * k2], 180, 360, fill=(80, 140, 230), outline=INK, width=max(int(7 * s), 3))
+                d.line([(cx, uy), (cx, cy - 30 * s)], fill=INK, width=max(int(7 * s), 3))
+        if p.get("hujan_asam"):
+            rnd = random.Random(2)
+            for i in range(26):
+                bx = cx + rnd.uniform(-300, 300) * s
+                by = cy - 520 * s + ((t * 500 + rnd.uniform(0, 600)) % 600) * s
+                if p.get("payung") and abs(bx - cx) < 165 * s and by > cy - 240 * s: continue
+                d.ellipse([bx - 9 * s, by - 14 * s, bx + 9 * s, by + 14 * s], fill=(190, 240, 90), outline=INK, width=2)
+    elif k == "medali":
+        cx, cy = x, y - 300 * s
+        d.polygon([(cx - 70 * s, cy - 260 * s), (cx - 20 * s, cy - 260 * s), (cx + 20 * s, cy - 90 * s), (cx - 30 * s, cy - 90 * s)], fill=(60, 90, 180), **o)
+        d.polygon([(cx + 70 * s, cy - 260 * s), (cx + 20 * s, cy - 260 * s), (cx - 20 * s, cy - 90 * s), (cx + 30 * s, cy - 90 * s)], fill=(200, 60, 60), **o)
+        sh = 0.5 + 0.5 * math.sin(t * 4)
+        d.ellipse([cx - 110 * s, cy - 110 * s, cx + 110 * s, cy + 110 * s], fill=mix((230, 170, 40), (255, 220, 90), sh), **o)
+        d.ellipse([cx - 80 * s, cy - 80 * s, cx + 80 * s, cy + 80 * s], outline=(180, 120, 20), width=max(int(6 * s), 2))
+        d.text((cx, cy), p.get("teks", "NOBEL"), font=font(42 * s), anchor="mm", fill=(130, 80, 10))
+        sparkle(d, cx + 90 * s, cy - 90 * s, 22 * s * (0.6 + 0.4 * sh), (255, 255, 255))
     elif k == "molekul":  # molekul air bergetar di dalam makanan
         cx, cy, R = x, y - 200 * s, 230 * s
         d.ellipse([cx - R, cy - R, cx + R, cy + R], fill=col or (250, 214, 130), **o)
