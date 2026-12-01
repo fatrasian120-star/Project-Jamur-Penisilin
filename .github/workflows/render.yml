@@ -32,19 +32,26 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Pasang ffmpeg, font, dan mesin suara
-        run: | sudo apt-get update -qq sudo apt-get install -y -qq ffmpeg fonts-dejavu-core espeak-ng pip install -q pillow numpy edge-tts mkdir -p fonts curl -sSfL -o fonts/Poppins-Bold.ttf https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-Bold.ttf || echo "Poppins gagal diunduh, pakai DejaVu" 
+      - name: Pasang ffmpeg dan font
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core espeak-ng
+
+      - name: Pasang library Python
+        run: pip install -q pillow numpy edge-tts
+
+      - name: Unduh font Poppins
+        run: mkdir -p fonts && (curl -sSfL -o fonts/Poppins-Bold.ttf https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-Bold.ttf || echo "pakai font DejaVu")
+
       - name: Render video
         run: python render_cerita.py storyboard.json video_short.mp4 --suara "${{ inputs.suara || 'id-ID-ArdiNeural' }}"
 
-      - name: Simpan sebagai artifact (cadangan)
+      - name: Simpan sebagai artifact
         uses: actions/upload-artifact@v4
         with:
           name: video-short-${{ github.run_number }}
           path: video_short.mp4
 
-      - name: Terbitkan di Releases (unduh langsung MP4 dari HP)
+      - name: Terbitkan di Releases
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: | gh release create "video-${{ github.run_number }}" video_short.mp4 \ --title "Video Short #${{ github.run_number }}" \ --notes "Render otomatis. Ketuk video_short.mp4 di bawah untuk mengunduh."
+        run: gh release create "video-${{ github.run_number }}" video_short.mp4 --title "Video Short ${{ github.run_number }}" --notes "Ketuk video_short.mp4 untuk mengunduh."
