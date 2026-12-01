@@ -1,0 +1,539 @@
+{
+  "judul": "Gara-gara Malas Cuci Piring, Dia Selamatkan 200 Juta Nyawa",
+  "tts": "auto",
+  "suara": "id-ID-ArdiNeural",
+  "kecepatan": "+6%",
+  "nada": "-2Hz",
+  "bahasa": "id",
+  "musik": true,
+  "voice": null,
+  "tokoh": {
+    "fleming": {
+      "warna": "#f4f4f8",
+      "kulit": "#ffd9b8",
+      "topi": "rambut",
+      "warna_rambut": "#8d8a99",
+      "kacamata": true,
+      "jas": true,
+      "warna_dasi": "#b23a48"
+    },
+    "pasien": {
+      "warna": "#5b7bd5",
+      "kulit": "#f1c08f",
+      "topi": "rambut",
+      "warna_rambut": "#3c2828"
+    },
+    "perawat": {
+      "warna": "#7fb7d6",
+      "kulit": "#ffd6a5",
+      "topi": "topi-perawat"
+    },
+    "prajurit": {
+      "warna": "#a08a5a",
+      "kulit": "#e8b48a",
+      "topi": "helm"
+    },
+    "anak": {
+      "warna": "#e07a5f",
+      "kulit": "#ffd6a5",
+      "topi": "rambut",
+      "warna_rambut": "#5a3a2a"
+    }
+  },
+  "scenes": [
+    {
+      "narasi": "Gara-gara MALAS cuci piring, orang ini menyelamatkan RATUSAN JUTA nyawa.",
+      "set": "lab",
+      "kamera": "zoom-in",
+      "efek": "kilat",
+      "mood": "misteri",
+      "aktor": [
+        {
+          "id": "fleming",
+          "x": 0.78,
+          "aksi": "bicara",
+          "hadap": -1
+        }
+      ],
+      "props": [
+        {
+          "jenis": "cawan",
+          "x": 0.42,
+          "dy": -30,
+          "skala": 2.1,
+          "jamur": 1,
+          "halo": 1,
+          "depan": true
+        },
+        {
+          "jenis": "teks",
+          "x": 0.5,
+          "dy": -740,
+          "teks": "MALAS = PAHLAWAN?",
+          "ukuran": 74,
+          "anim": "muncul",
+          "mulai": 0.15
+        }
+      ]
+    },
+    {
+      "narasi": "Tahun 1928, ilmuwan bernama Alexander Fleming pergi LIBURAN.",
+      "set": "lab",
+      "kamera": "geser-kanan",
+      "mood": "ceria",
+      "aktor": [
+        {
+          "id": "fleming",
+          "x": 0.42,
+          "jalan_ke": 0.9,
+          "mulai": 0.15,
+          "lama": 0.8,
+          "aksi": "senang",
+          "bawa": "koper"
+        }
+      ],
+      "props": [
+        {
+          "jenis": "papan",
+          "x": 0.2,
+          "teks": "LONDON 1928",
+          "skala": 1.0
+        }
+      ],
+      "sfx": [
+        {
+          "jenis": "pintu",
+          "mulai": 0.8
+        }
+      ]
+    },
+    {
+      "narasi": "Lab-nya berantakan. Cawan-cawan bakteri dibiarkan begitu saja.",
+      "set": "lab",
+      "kamera": "zoom-out",
+      "mood": "ceria",
+      "props": [
+        {
+          "jenis": "meja",
+          "x": 0.5
+        },
+        {
+          "jenis": "tumpukan",
+          "x": 0.36,
+          "dy": -205,
+          "jumlah": 5,
+          "tanpa_bayangan": true
+        },
+        {
+          "jenis": "tumpukan",
+          "x": 0.66,
+          "dy": -205,
+          "jumlah": 3,
+          "tanpa_bayangan": true
+        },
+        {
+          "jenis": "cawan",
+          "x": 0.52,
+          "dy": -190,
+          "skala": 0.6,
+          "tanpa_bayangan": true
+        },
+        {
+          "jenis": "tumpukan",
+          "x": 0.14,
+          "jumlah": 7
+        },
+        {
+          "jenis": "botol",
+          "x": 0.86,
+          "warna": "#d65a50"
+        }
+      ],
+      "sfx": [
+        {
+          "jenis": "gelembung",
+          "mulai": 0.2
+        }
+      ]
+    },
+    {
+      "narasi": "Dua minggu kemudian, dia pulang.",
+      "set": "lab",
+      "kamera": "geser-kiri",
+      "transisi": "hitam",
+      "mood": "ceria",
+      "durasi_min": 2.8,
+      "aktor": [
+        {
+          "id": "fleming",
+          "x": 1.05,
+          "jalan_ke": 0.6,
+          "mulai": 0.35,
+          "lama": 0.5,
+          "aksi": "diam",
+          "aksi_akhir": "bicara",
+          "ganti": 0.88,
+          "bawa": "koper"
+        }
+      ],
+      "props": [
+        {
+          "jenis": "kalender",
+          "x": 0.24,
+          "dy": -380,
+          "dari": 1,
+          "ke": 14,
+          "label": "HARI KE",
+          "tanpa_bayangan": true
+        },
+        {
+          "jenis": "jam",
+          "x": 0.74,
+          "dy": -470,
+          "cepat": 30,
+          "tanpa_bayangan": true
+        }
+      ],
+      "sfx": [
+        {
+          "jenis": "tik",
+          "mulai": 0.0
+        },
+        {
+          "jenis": "pintu",
+          "mulai": 0.3
+        }
+      ]
+    },
+    {
+      "narasi": "Salah satu cawannya ditumbuhi jamur hijau. Harusnya dibuang, kan?",
+      "set": "lab",
+      "kamera": "dekat-tengah",
+      "fokus_y": 1050,
+      "mood": "tegang",
+      "aktor": [
+        {
+          "id": "fleming",
+          "x": 0.78,
+          "aksi": "pikir",
+          "hadap": -1
+        }
+      ],
+      "props": [
+        {
+          "jenis": "meja",
+          "x": 0.42
+        },
+        {
+          "jenis": "cawan",
+          "x": 0.42,
+          "dy": -195,
+          "skala": 1.25,
+          "anim": "tumbuh",
+          "mulai": 0.05,
+          "tanpa_bayangan": true
+        }
+      ],
+      "bubble": {
+        "oleh": "fleming",
+        "teks": "Hmm... jamur?",
+        "mulai": 0.55
+      },
+      "sfx": [
+        {
+          "jenis": "tegang",
+          "mulai": 0.25,
+          "vol": 0.8
+        }
+      ]
+    },
+    {
+      "narasi": "Tapi Fleming melihat hal ANEH. Di sekitar jamur itu, bakterinya MATI.",
+      "ucapan": "Tapi Fleming melihat hal aneh. Di sekitar jamur itu, bakterinya mati.",
+      "set": "lab",
+      "kamera": "zoom-in",
+      "mood": "misteri",
+      "aktor": [
+        {
+          "id": "fleming",
+          "x": 0.8,
+          "aksi": "pikir",
+          "aksi_akhir": "kaget",
+          "ganti": 0.5,
+          "hadap": -1,
+          "skala": 0.85
+        }
+      ],
+      "props": [
+        {
+          "jenis": "cawan",
+          "x": 0.45,
+          "dy": -40,
+          "skala": 2.5,
+          "jamur": 1,
+          "halo_mulai": 0.45,
+          "depan": true
+        }
+      ],
+      "sfx": [
+        {
+          "jenis": "kilau",
+          "mulai": 0.5
+        }
+      ]
+    },
+    {
+      "narasi": "Bersih. Seolah jamur itu punya SENJATA RAHASIA.",
+      "set": "lab",
+      "kamera": "dekat",
+      "fokus": "fleming",
+      "mood": "misteri",
+      "aktor": [
+        {
+          "id": "fleming",
+          "x": 0.62,
+          "aksi": "pikir",
+          "aksi_akhir": "senang",
+          "ganti": 0.45,
+          "hadap": -1
+        }
+      ],
+      "props": [
+        {
+          "jenis": "meja",
+          "x": 0.28
+        },
+        {
+          "jenis": "cawan",
+          "x": 0.28,
+          "dy": -195,
+          "skala": 0.9,
+          "jamur": 1,
+          "halo": 1,
+          "tanpa_bayangan": true
+        }
+      ],
+      "sfx": [
+        {
+          "jenis": "kilau",
+          "mulai": 0.45
+        }
+      ]
+    },
+    {
+      "narasi": "Jamur itu bernama Penicillium. Dari situ lahirlah PENISILIN, antibiotik pertama di dunia.",
+      "ucapan": "Jamur itu bernama Penisilium. Dari situ lahirlah penisilin, antibiotik pertama di dunia.",
+      "set": "lab",
+      "kamera": "geser-kiri",
+      "efek": "kilat",
+      "mood": "epik",
+      "aktor": [
+        {
+          "id": "fleming",
+          "x": 0.5,
+          "aksi": "senang"
+        }
+      ],
+      "props": [
+        {
+          "jenis": "teks",
+          "x": 0.5,
+          "dy": -720,
+          "teks": "PENISILIN",
+          "ukuran": 130,
+          "anim": "muncul",
+          "mulai": 1.6
+        },
+        {
+          "jenis": "pil",
+          "x": 0.22,
+          "dy": -340,
+          "anim": "melayang",
+          "tanpa_bayangan": true,
+          "skala": 1.5
+        },
+        {
+          "jenis": "suntikan",
+          "x": 0.74,
+          "dy": -340,
+          "anim": "melayang",
+          "tanpa_bayangan": true,
+          "skala": 1.2
+        }
+      ]
+    },
+    {
+      "narasi": "Dulu, luka kecil atau radang tenggorokan bisa MEMATIKAN.",
+      "set": "rumahsakit",
+      "kamera": "zoom-in",
+      "mood": "tegang",
+      "aktor": [
+        {
+          "id": "pasien",
+          "x": 0.36,
+          "aksi": "sedih"
+        },
+        {
+          "id": "perawat",
+          "x": 0.68,
+          "aksi": "sedih",
+          "hadap": -1
+        }
+      ],
+      "sfx": [
+        {
+          "jenis": "sedih",
+          "mulai": 0.55
+        }
+      ]
+    },
+    {
+      "narasi": "Penisilin mengubah SEGALANYA.",
+      "set": "rumahsakit",
+      "kamera": "geser-kanan",
+      "efek": "kilat",
+      "mood": "epik",
+      "durasi_min": 2.6,
+      "aktor": [
+        {
+          "id": "pasien",
+          "x": 0.32,
+          "aksi": "sedih",
+          "aksi_akhir": "senang",
+          "ganti": 0.35
+        },
+        {
+          "id": "perawat",
+          "x": 0.7,
+          "aksi": "tunjuk",
+          "aksi_akhir": "senang",
+          "ganti": 0.35,
+          "hadap": -1
+        }
+      ],
+      "props": [
+        {
+          "jenis": "suntikan",
+          "x": 0.52,
+          "dy": -560,
+          "anim": "muncul",
+          "mulai": 0.2,
+          "tanpa_bayangan": true
+        }
+      ],
+      "sfx": [
+        {
+          "jenis": "kilau",
+          "mulai": 0.3
+        }
+      ]
+    },
+    {
+      "narasi": "Diperkirakan, lebih dari 200 JUTA nyawa terselamatkan.",
+      "set": "kota",
+      "kamera": "zoom-out",
+      "mood": "epik",
+      "aktor": [
+        {
+          "id": "prajurit",
+          "x": 0.2,
+          "aksi": "senang"
+        },
+        {
+          "id": "pasien",
+          "x": 0.4,
+          "aksi": "senang",
+          "hadap": -1
+        },
+        {
+          "id": "anak",
+          "x": 0.6,
+          "aksi": "senang",
+          "skala": 0.72
+        },
+        {
+          "id": "perawat",
+          "x": 0.8,
+          "aksi": "senang",
+          "hadap": -1
+        }
+      ],
+      "props": [
+        {
+          "jenis": "teks",
+          "x": 0.5,
+          "dy": -720,
+          "teks": "200 JUTA+",
+          "ukuran": 150,
+          "anim": "muncul",
+          "mulai": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "jenis": "sorak",
+          "mulai": 0.05,
+          "vol": 0.9
+        }
+      ]
+    },
+    {
+      "narasi": "Jadi, lain kali kamu malas cuci piring... siapa tahu kamu sedang MENEMUKAN sesuatu.",
+      "set": "lab",
+      "kamera": "dekat",
+      "fokus": "fleming",
+      "mood": "ceria",
+      "aktor": [
+        {
+          "id": "fleming",
+          "x": 0.4,
+          "aksi": "bicara",
+          "aksi_akhir": "tunjuk",
+          "ganti": 0.55
+        }
+      ],
+      "props": [
+        {
+          "jenis": "tumpukan",
+          "x": 0.78,
+          "jumlah": 6
+        }
+      ]
+    },
+    {
+      "narasi": "Tulis di komentar: kebetulan, atau TAKDIR?",
+      "set": "lab",
+      "kamera": "zoom-in",
+      "mood": "misteri",
+      "durasi_min": 3.2,
+      "aktor": [
+        {
+          "id": "fleming",
+          "x": 0.5,
+          "aksi": "pikir"
+        }
+      ],
+      "props": [
+        {
+          "jenis": "teks",
+          "x": 0.5,
+          "dy": -820,
+          "teks": "KEBETULAN?",
+          "ukuran": 105,
+          "warna": "#ffffff",
+          "anim": "muncul",
+          "mulai": 0.6
+        },
+        {
+          "jenis": "teks",
+          "x": 0.5,
+          "dy": -660,
+          "teks": "TAKDIR?",
+          "ukuran": 120,
+          "anim": "muncul",
+          "mulai": 1.6
+        }
+      ]
+    }
+  ]
+}
